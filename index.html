@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Electrochemical Cells | Grade 12 Chemistry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #eaf2ff, #f8fbff);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 950px;
+    margin: 35px auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    color: #1556a0;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(30,64,175,0.09);
+    margin-bottom: 24px;
+}
+
+.panel h2 {
+    color: #1556a0;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-note {
+    text-align: center;
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+.center {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.status {
+    margin-top: 18px;
+    text-align: center;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-btn {
+    background: #e8f0ff;
+    color: #1556a0;
+}
+
+#quizSection,
+#resultSection {
+    display: none;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.quiz-top h2 {
+    margin: 0;
+}
+
+.progress-info {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: width 0.3s;
+}
+
+.question-number {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.question-text {
+    font-size: 21px;
+    line-height: 1.5;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding: 17px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    color: #334155;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: #eff6ff;
+}
+
+.option.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+}
+
+.option.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+.feedback {
+    display: none;
+    margin-top: 22px;
+    padding: 17px;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.feedback.wrong-feedback {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+.result-section {
+    text-align: center;
+}
+
+.result-section h2 {
+    margin-bottom: 18px;
+}
+
+.score {
+    font-size: 60px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 20px 0;
+}
+
+.result-message {
+    font-size: 18px;
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .panel h2 {
+        font-size: 19px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .option {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>ELECTROCHEMICAL CELLS</h1>
+        <p>Watch the video carefully and test your knowledge!</p>
+    </header>
+
+    <!-- VIDEO SECTION -->
+    <section class="panel" id="videoSection">
+
+        <h2>PART 1: VIDEO LESSON</h2>
+
+        <div class="video-wrapper">
+            <iframe
+                id="lessonVideo"
+                src="https://www.youtube.com/embed/JJxKGBDTq8Y?enablejsapi=1&rel=0"
+                title="Electrochemical Cells Lesson"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p class="video-note">
+            Please watch the entire video. The quiz will appear automatically when the video ends.
+        </p>
+
+        <div class="status" id="videoStatus">
+            Video lesson in progress...
+        </div>
+
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="panel" id="quizSection">
+
+        <div class="quiz-top">
+            <h2>PART 2: MULTIPLE-CHOICE QUIZ</h2>
+
+            <button class="secondary-btn" id="soundBtn">
+                🔊 Sound: ON
+            </button>
+        </div>
+
+        <div class="progress-info" id="progressText">
+            Question 1 of 4
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-number" id="questionNumber"></div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="navigation">
+            <button class="primary-btn" id="nextBtn">
+                Next Question →
+            </button>
+        </div>
+
+    </section>
+
+    <!-- RESULT SECTION -->
+    <section class="panel result-section" id="resultSection">
+
+        <h2>QUIZ COMPLETED!</h2>
+
+        <div class="score" id="finalScore">0/4</div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-buttons">
+
+            <button class="primary-btn" id="retryBtn">
+                🔄 Try Again
+            </button>
+
+            <button class="secondary-btn" id="watchAgainBtn">
+                ▶ Watch Video Again
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        ELECTROCHEMICAL CELLS | GRADE 12 CHEMISTRY
+    </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// 1. VIDEO CONFIGURATION
+// ==========================================
+
+const VIDEO_ID = "JJxKGBDTq8Y";
+
+const videoSection = document.getElementById("videoSection");
+const quizSection = document.getElementById("quizSection");
+const resultSection = document.getElementById("resultSection");
+const videoStatus = document.getElementById("videoStatus");
+
+let player = null;
+let quizStarted = false;
+
+// ==========================================
+// 2. QUESTION DATA
+// ==========================================
+
+const questions = [
+
+    {
+        question: "What is the correct half-reaction at the boundary of a copper (Cu) electrode?",
+        options: [
+            "Cu⁺ + 1e ⇒ Cu",
+            "Cu²⁺ ⇒ Cu + 2e",
+            "Cu²⁺ + 2e ⇒ Cu",
+            "Cu³⁺ + 3e ⇒ Cu"
+        ],
+        answer: 2
+    },
+
+    {
+        question: 'For a metal electrode, what are the "standard conditions"?',
+        options: [
+            "Ion concentration of 1 M and temperature of 25 °C (298 K)",
+            "Ion concentration of 0.1 M and temperature of 0 °C (273 K)",
+            "Ion concentration of 1 M and temperature of 100 °C (373 K)",
+            "Ion concentration of 2 M and temperature of 25 °C (298 K)"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Given the standard electrode potentials: E°(Mg²⁺/Mg) = −2.372 V; E°(Fe²⁺/Fe) = −0.44 V; E°(Cu²⁺/Cu) = +0.340 V. Which metal has the strongest reducing ability under standard conditions?",
+        options: [
+            "Cu",
+            "Zn",
+            "Fe",
+            "Mg"
+        ],
+        answer: 3
+    },
+
+    {
+        question: "Look at the following metals arranged in order of the electrochemical series (from left to right): Al, Fe, Pb, Ag. Which metal’s redox couple has the largest standard electrode potential (E°)?",
+        options: [
+            "Al",
+            "Pb",
+            "Ag",
+            "Fe"
+        ],
+        answer: 2
+    }
+
+];
+
+// ==========================================
+// 3. GET HTML ELEMENTS
+// ==========================================
+
+const soundBtn = document.getElementById("soundBtn");
+
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const optionsContainer = document.getElementById("optionsContainer");
+
+const feedback = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+const finalScore = document.getElementById("finalScore");
+const resultMessage = document.getElementById("resultMessage");
+
+const retryBtn = document.getElementById("retryBtn");
+const watchAgainBtn = document.getElementById("watchAgainBtn");
+
+// ==========================================
+// 4. QUIZ VARIABLES
+// ==========================================
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let soundEnabled = true;
+let audioContext = null;
+
+// ==========================================
+// 5. SOUND EFFECTS
+// ==========================================
+
+function playTone(frequency, duration, delay = 0) {
+
+    if (!soundEnabled) return;
+
+    try {
+        if (!audioContext) {
+            audioContext = new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        const startTime = audioContext.currentTime + delay;
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            startTime + 0.03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            startTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration + 0.05);
+
+    } catch (error) {
+        console.error("Audio error:", error);
+    }
+}
+
+function playCorrectSound() {
+    playTone(600, 0.18, 0);
+    playTone(800, 0.22, 0.17);
+}
+
+function playWrongSound() {
+    playTone(250, 0.22, 0);
+    playTone(170, 0.25, 0.20);
+}
+
+// ==========================================
+// 6. LOAD YOUTUBE IFRAME API
+// ==========================================
+
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = function() {
+
+    const playerOptions = {
+        events: {
+            onReady: function() {
+                videoStatus.textContent = "Video lesson in progress...";
+            },
+
+            onStateChange: function(event) {
+
+                // YT.PlayerState.ENDED = 0
+                if (event.data === YT.PlayerState.ENDED) {
+                    showQuizAfterVideo();
+                }
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    videoStatus.textContent = "Video lesson in progress...";
+                }
+            },
+
+            onError: function(event) {
+                videoStatus.textContent =
+                    "Unable to play this video. Please check the YouTube video settings.";
+
+                console.error("YouTube error:", event.data);
+            }
+        }
+    };
+
+    // Attach the API to the existing iframe
+    player = new YT.Player("lessonVideo", playerOptions);
+};
+
+// ==========================================
+// 7. SHOW QUIZ AFTER VIDEO ENDS
+// ==========================================
+
+function showQuizAfterVideo() {
+
+    if (quizStarted) return;
+
+    quizStarted = true;
+
+    videoSection.style.display = "none";
+    resultSection.style.display = "none";
+    quizSection.style.display = "block";
+
+    currentQuestion = 0;
+    score = 0;
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ==========================================
+// 8. LOAD QUESTION
+// ==========================================
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    questionNumber.textContent =
+        "QUESTION " + (currentQuestion + 1);
+
+    questionText.textContent = q.question;
+
+    progressText.textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+    progressFill.style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    optionsContainer.innerHTML = "";
+
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    nextBtn.style.display = "none";
+
+    q.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.addEventListener("click", function() {
+            selectAnswer(index);
+        });
+
+        optionsContainer.appendChild(button);
+
+    });
+}
+
+// ==========================================
+// 9. SELECT ANSWER
+// ==========================================
+
+function selectAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    const q = questions[currentQuestion];
+
+    const buttons =
+        optionsContainer.querySelectorAll(".option");
+
+    if (selectedIndex === q.answer) {
+
+        answered = true;
+        score++;
+
+        buttons[selectedIndex].classList.add("correct");
+
+        buttons.forEach(function(button) {
+            button.disabled = true;
+        });
+
+        feedback.className =
+            "feedback correct-feedback";
+
+        feedback.textContent =
+            "✓ CORRECT! Excellent work!";
+
+        playCorrectSound();
+
+        nextBtn.style.display = "block";
+
+        nextBtn.textContent =
+            currentQuestion === questions.length - 1
+            ? "View My Result →"
+            : "Next Question →";
+
+    } else {
+
+        buttons[selectedIndex].classList.add("wrong");
+        buttons[selectedIndex].disabled = true;
+
+        feedback.className =
+            "feedback wrong-feedback";
+
+        feedback.textContent =
+            "✗ INCORRECT! Please try another answer.";
+
+        playWrongSound();
+    }
+
+    if (answered) {
+        progressFill.style.width =
+            ((currentQuestion + 1) / questions.length * 100) + "%";
+    }
+}
+
+// ==========================================
+// 10. NEXT QUESTION
+// ==========================================
+
+nextBtn.addEventListener("click", function() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+
+});
+
+// ==========================================
+// 11. SHOW RESULT
+// ==========================================
+
+function showResult() {
+
+    quizSection.style.display = "none";
+    resultSection.style.display = "block";
+
+    finalScore.textContent =
+        score + "/" + questions.length;
+
+    if (score === questions.length) {
+
+        resultMessage.textContent =
+            "Perfect! You answered all questions correctly!";
+
+    } else if (score >= 3) {
+
+        resultMessage.textContent =
+            "Very good! You have a strong understanding.";
+
+    } else if (score >= 2) {
+
+        resultMessage.textContent =
+            "Good effort! Keep reviewing the lesson.";
+
+    } else {
+
+        resultMessage.textContent =
+            "Keep learning! Review the lesson and try again.";
+
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ==========================================
+// 12. RETRY QUIZ
+// ==========================================
+
+retryBtn.addEventListener("click", function() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    resultSection.style.display = "none";
+    quizSection.style.display = "block";
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// ==========================================
+// 13. WATCH VIDEO AGAIN
+// ==========================================
+
+watchAgainBtn.addEventListener("click", function() {
+
+    quizStarted = false;
+
+    resultSection.style.display = "none";
+    quizSection.style.display = "none";
+    videoSection.style.display = "block";
+
+    if (player && typeof player.seekTo === "function") {
+        player.seekTo(0, true);
+        player.playVideo();
+    }
+
+    videoStatus.textContent = "Video lesson in progress...";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// ==========================================
+// 14. SOUND ON / OFF
+// ==========================================
+
+soundBtn.addEventListener("click", function() {
+
+    soundEnabled = !soundEnabled;
+
+    soundBtn.textContent = soundEnabled
+        ? "🔊 Sound: ON"
+        : "🔇 Sound: OFF";
+
+});
+
+</script>
+
+</body>
+</html>
